@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00a651">
+<title>サンレンタン 追加お題</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="サンレンタン">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #00a651;
+    background-image: radial-gradient(rgba(255,255,255,.14) 2.2px, transparent 2.3px);
+    background-size: 26px 26px;
+    color: #1a1a1a;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+  }
+  header { text-align: center; margin: 2px 0 12px; }
+  .logo {
+    font-size: clamp(34px, 9vw, 52px);
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: #ffe600;
+    line-height: 1.05;
+    text-shadow: 0 3px 0 rgba(0,0,0,.18);
+  }
+  .tagline { color: #fff; font-weight: 700; font-size: clamp(12px, 3.4vw, 15px); margin-top: 4px; letter-spacing: .12em; }
+  .badge {
+    display: inline-block; margin-top: 7px; background: #fff; color: #00873f;
+    font-weight: 800; font-size: 12px; padding: 3px 12px; border-radius: 999px;
+  }
+  main { width: 100%; max-width: 680px; display: flex; flex-direction: column; flex: 1; }
+  .card {
+    background: #fff; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  }
+  .card.pop { animation: pop .38s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+  .card-head { background: #ffe600; padding: 16px 20px 14px; }
+  .category {
+    display: inline-block; background: #1a1a1a; color: #ffe600;
+    font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .question { font-size: clamp(23px, 6.2vw, 34px); font-weight: 900; line-height: 1.35; margin: 0; }
+  .choices { list-style: none; margin: 0; padding: 10px 14px 14px; }
+  .choices li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 6px; border-bottom: 2px dotted #d8d8d8;
+    font-size: clamp(17px, 4.8vw, 23px); font-weight: 700; line-height: 1.35;
+  }
+  .choices li:last-child { border-bottom: none; }
+  .letter {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,.18);
+  }
+  .lA { background: #fff; color: #1a1a1a; border: 2.5px solid #1a1a1a; }
+  .lB { background: #222; color: #fff; }
+  .lC { background: #e60012; color: #fff; }
+  .lD { background: #0068b7; color: #fff; }
+  .lE { background: #ffd900; color: #1a1a1a; }
+  .lF { background: #009944; color: #fff; }
+  .lG { background: #f39800; color: #fff; }
+  .status { color: #00873f; font-weight: 700; text-align: center; padding: 34px 16px; font-size: 17px; line-height: 1.7; }
+  .controls { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  .next {
+    background: #ffe600; color: #1a1a1a; font-size: clamp(21px, 5.6vw, 26px); font-weight: 900;
+    padding: 16px; border-radius: 999px; box-shadow: 0 6px 0 #c9b400, 0 10px 20px rgba(0,0,0,.25);
+    letter-spacing: .06em;
+  }
+  .next:active { transform: translateY(4px); box-shadow: 0 2px 0 #c9b400; }
+  .next:disabled { opacity: .55; }
+  .subrow { display: flex; gap: 10px; align-items: stretch; }
+  .sub {
+    background: rgba(255,255,255,.16); color: #fff; font-weight: 800; font-size: 14px;
+    padding: 11px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.55);
+  }
+  .sub:disabled { opacity: .4; }
+  select {
+    flex: 1; min-width: 0; font-family: inherit; font-weight: 800; font-size: 15px;
+    color: #1a1a1a; background: #fff; border: none; border-radius: 999px; padding: 11px 14px;
+  }
+  .foot { display: flex; justify-content: center; gap: 18px; margin-top: 12px; }
+  .foot button { background: none; color: rgba(255,255,255,.9); font-weight: 700; font-size: 13px; text-decoration: underline; padding: 6px; }
+  @media (min-width: 760px) {
+    .choices li { padding: 12px 8px; }
+    .letter { width: 44px; height: 44px; font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">サンレンタン</div>
+  <div class="tagline">価値観を３位まで当てるゲーム</div>
+  <span class="badge">追加お題</span>
+</header>
+
+<main>
+  <section class="card" id="card" aria-live="polite">
+    <div class="status" id="status">お題を読み込んでいます…</div>
+    <div id="topic" hidden>
+      <div class="card-head">
+        <span class="category" id="category"></span>
+        <p class="question" id="question"></p>
+      </div>
+      <ul class="choices" id="choices"></ul>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="next" id="next" disabled>次のお題</button>
+    <div class="subrow">
+      <button class="sub" id="back" disabled>前のお題</button>
+      <select id="categorySelect" aria-label="カテゴリ">
+        <option value="">おまかせ</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button id="reload" type="button">お題を再読み込み</button>
+    <button id="fullscreen" type="button">全画面表示</button>
+  </div>
+</main>
+
+<script>
+"use strict";
+const SHEET_ID = "1unGaGf75DOU8ozva0XDuRZ1wc3KTdTvlJsplO9GnW4Y";
+const SHEET_GID = "0";
+const CACHE_KEY = "sanrentan-topics-cache-v1";
+const USED_KEY = "sanrentan-used-v1";
+const LETTERS = ["A","B","C","D","E","F","G"];
+
+let topics = [];
+let history = [];
+let historyIndex = -1;
+let used = new Set(loadJSON(USED_KEY, []));
+
+const $ = id => document.getElementById(id);
+
+function loadJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
+  catch { return fallback; }
+}
+function saveUsed() {
+  try { localStorage.setItem(USED_KEY, JSON.stringify([...used])); } catch {}
+}
+function cellText(cell) {
+  if (!cell) return "";
+  const v = cell.v;
+  return v === null || v === undefined ? "" : String(v).trim();
+}
+function isEnabled(v) {
+  const s = String(v ?? "").trim().toLowerCase();
+  return !(s === "0" || s === "false" || s === "off" || s === "×" || s === "x");
+}
+function parseSheet(text) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end < 0) throw new Error("bad response");
+  const data = JSON.parse(text.slice(start, end + 1));
+  const rows = data.table.rows || [];
+  const result = [];
+  for (const row of rows) {
+    const c = row.c || [];
+    const topic = {
+      id: cellText(c[0]),
+      category: cellText(c[1]) || "お題",
+      question: cellText(c[2]),
+      choices: LETTERS.map((_, i) => cellText(c[3 + i])),
+      enabled: isEnabled(cellText(c[10]))
+    };
+    if (topic.enabled && topic.question && topic.choices.every(Boolean)) {
+      if (!topic.id) topic.id = topic.question;
+      result.push(topic);
+    }
+  }
+  if (!result.length) throw new Error("no topics");
+  return result;
+}
+async function fetchTopics() {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&gid=${SHEET_GID}&_=${Date.now()}`;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("fetch failed");
+  return parseSheet(await res.text());
+}
+function buildCategoryOptions() {
+  const select = $("categorySelect");
+  const current = select.value;
+  const cats = [...new Set(topics.map(t => t.category))];
+  select.innerHTML = '<option value="">おまかせ</option>' +
+    cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+  if (cats.includes(current)) select.value = current;
+}
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+function pool() {
+  const cat = $("categorySelect").value;
+  return cat ? topics.filter(t => t.category === cat) : topics;
+}
+function drawNext() {
+  const all = pool();
+  if (!all.length) return;
+  let candidates = all.filter(t => !used.has(t.id));
+  if (!candidates.length) {
+    // 一周したら、このカテゴリ分だけリセットして再シャッフル
+    all.forEach(t => used.delete(t.id));
+    candidates = all;
+  }
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  used.add(picked.id);
+  // 選択肢の並びをシャッフルして A〜G に割り当て直す
+  const choices = [...picked.choices];
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  const topic = { ...picked, choices };
+  saveUsed();
+  history = history.slice(0, historyIndex + 1);
+  history.push(topic);
+  historyIndex = history.length - 1;
+  render(topic);
+}
+function render(topic) {
+  $("status").hidden = true;
+  $("topic").hidden = false;
+  $("category").textContent = topic.category;
+  $("question").textContent = topic.question;
+  $("choices").innerHTML = topic.choices.map((choice, i) =>
+    `<li><span class="letter l${LETTERS[i]}">${LETTERS[i]}</span><span>${escapeHTML(choice)}</span></li>`
+  ).join("");
+  const card = $("card");
+  card.classList.remove("pop");
+  void card.offsetWidth;
+  card.classList.add("pop");
+  $("back").disabled = historyIndex <= 0;
+  $("next").disabled = false;
+}
+function showError() {
+  $("topic").hidden = true;
+  const st = $("status");
+  st.hidden = false;
+  st.innerHTML = "お題を読み込めませんでした。<br>通信環境を確認して、<br>「お題を再読み込み」を押してください。";
+  $("next").disabled = true;
+}
+async function load(keepCurrent) {
+  $("next").disabled = true;
+  try {
+    topics = await fetchTopics();
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(topics)); } catch {}
+  } catch {
+    const cached = loadJSON(CACHE_KEY, []);
+    if (Array.isArray(cached) && cached.length) {
+      topics = cached;
+    } else {
+      showError();
+      return;
+    }
+  }
+  buildCategoryOptions();
+  if (!keepCurrent || historyIndex < 0) {
+    history = []; historyIndex = -1;
+    drawNext();
+  } else {
+    $("next").disabled = false;
+  }
+}
+
+let wakeLock = null;
+async function keepAwake() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  } catch {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && historyIndex >= 0) keepAwake();
+});
+
+$("next").addEventListener("click", () => { keepAwake(); drawNext(); });
+$("back").addEventListener("click", () => {
+  if (historyIndex > 0) { historyIndex--; render(history[historyIndex]); }
+});
+$("categorySelect").addEventListener("change", () => { keepAwake(); drawNext(); });
+$("reload").addEventListener("click", () => load(true));
+$("fullscreen").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+});
+
+load(false);
+</script>
+</body>
+</html>
