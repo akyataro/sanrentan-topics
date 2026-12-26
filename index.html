@@ -212,10 +212,14 @@ function pool() {
   const cat = $("categorySelect").value;
   return cat ? topics.filter(t => t.category === cat) : topics;
 }
-function drawNext() {
+function drawNext(excludeId) {
   const all = pool();
   if (!all.length) return;
-  let candidates = all.filter(t => !used.has(t.id));
+  let candidates = all.filter(t => !used.has(t.id) && t.id !== excludeId);
+  if (!candidates.length && excludeId && all.some(t => !used.has(t.id))) {
+    // 除外したお題しか残っていない場合は、それを出す
+    candidates = all.filter(t => !used.has(t.id));
+  }
   if (!candidates.length) {
     // 一周したら、このカテゴリ分だけリセットして再シャッフル
     // ただし直前のお題が連続で出ないよう、1回だけ候補から外す
@@ -278,6 +282,7 @@ async function load(keepCurrent) {
   if (!keepCurrent || historyIndex < 0) {
     history = []; historyIndex = -1;
     drawNext();
+    keepAwake();
   } else {
     $("next").disabled = false;
   }
@@ -295,6 +300,9 @@ async function keepAwake() {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && historyIndex >= 0) keepAwake();
 });
+// 最初のお題を表示している間も画面が消えないよう、最初のタップで取得する
+// （読み込み直後はブラウザに拒否されることがあるため、タップでも拾う）
+document.addEventListener("pointerdown", () => { if (historyIndex >= 0) keepAwake(); });
 
 $("next").addEventListener("click", () => {
   keepAwake();
@@ -309,15 +317,20 @@ $("next").addEventListener("click", () => {
 $("back").addEventListener("click", () => {
   if (historyIndex > 0) { historyIndex--; render(history[historyIndex]); }
 });
-$("categorySelect").addEventListener("change", () => { keepAwake(); drawNext(); });
+$("categorySelect").addEventListener("change", () => {
+  keepAwake();
+  drawNext(historyIndex >= 0 ? history[historyIndex].id : null);
+});
 $("reset").addEventListener("click", () => {
   if (!confirm("出題済みのお題をリセットして、最初からにしますか？")) return;
+  const currentId = historyIndex >= 0 ? history[historyIndex].id : null;
   used.clear();
   saveUsed();
   history = [];
   historyIndex = -1;
   keepAwake();
-  drawNext();
+  // リセット直後に今と同じお題が出て「効いてない」ように見えないよう、1回だけ除外
+  drawNext(currentId);
 });
 $("reload").addEventListener("click", () => load(true));
 $("fullscreen").addEventListener("click", () => {
