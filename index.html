@@ -130,6 +130,7 @@
   </div>
 
   <div class="foot">
+    <button id="reset" type="button">リセット</button>
     <button id="reload" type="button">お題を再読み込み</button>
     <button id="fullscreen" type="button">全画面表示</button>
   </div>
@@ -309,6 +310,15 @@ $("back").addEventListener("click", () => {
   if (historyIndex > 0) { historyIndex--; render(history[historyIndex]); }
 });
 $("categorySelect").addEventListener("change", () => { keepAwake(); drawNext(); });
+$("reset").addEventListener("click", () => {
+  if (!confirm("出題済みのお題をリセットして、最初からにしますか？")) return;
+  used.clear();
+  saveUsed();
+  history = [];
+  historyIndex = -1;
+  keepAwake();
+  drawNext();
+});
 $("reload").addEventListener("click", () => load(true));
 $("fullscreen").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen();
