@@ -217,8 +217,10 @@ function drawNext() {
   let candidates = all.filter(t => !used.has(t.id));
   if (!candidates.length) {
     // 一周したら、このカテゴリ分だけリセットして再シャッフル
+    // ただし直前のお題が連続で出ないよう、1回だけ候補から外す
     all.forEach(t => used.delete(t.id));
-    candidates = all;
+    const currentId = historyIndex >= 0 ? history[historyIndex].id : null;
+    candidates = all.length > 1 ? all.filter(t => t.id !== currentId) : all;
   }
   const picked = candidates[Math.floor(Math.random() * candidates.length)];
   used.add(picked.id);
@@ -293,7 +295,16 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && historyIndex >= 0) keepAwake();
 });
 
-$("next").addEventListener("click", () => { keepAwake(); drawNext(); });
+$("next").addEventListener("click", () => {
+  keepAwake();
+  if (historyIndex < history.length - 1) {
+    // 「前のお題」で戻っていたら、まず元の位置まで進む（新しいお題は引かない）
+    historyIndex++;
+    render(history[historyIndex]);
+  } else {
+    drawNext();
+  }
+});
 $("back").addEventListener("click", () => {
   if (historyIndex > 0) { historyIndex--; render(history[historyIndex]); }
 });
@@ -305,6 +316,9 @@ $("fullscreen").addEventListener("click", () => {
 });
 
 load(false);
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>
