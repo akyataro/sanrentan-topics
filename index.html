@@ -98,6 +98,88 @@
     .choices li { padding: 12px 8px; }
     .letter { width: 44px; height: 44px; font-size: 23px; }
   }
+  /* ===== モード切替・回答モード ===== */
+  .modeswitch { display:flex; gap:6px; background:rgba(0,0,0,.22); border-radius:999px; padding:5px; margin-bottom:14px; }
+  .modeswitch button { flex:1; background:transparent; color:#fff; font-weight:900; font-size:clamp(14px,4vw,17px); padding:11px 4px; border-radius:999px; }
+  .modeswitch button.active { background:#ffe600; color:#1a1a1a; box-shadow:0 3px 0 rgba(0,0,0,.25); }
+  .panel { background:#fff; border-radius:22px; box-shadow:0 10px 28px rgba(0,0,0,.28); padding:18px 16px; }
+  .panel h2 { margin:0 0 6px; font-size:21px; font-weight:900; }
+  .panel .lead { margin:0 0 14px; color:#444; font-weight:700; font-size:14px; line-height:1.6; }
+  .bigbtn { display:block; width:100%; background:#ffe600; color:#1a1a1a; font-size:clamp(19px,5.4vw,24px); font-weight:900; padding:15px; border-radius:999px; box-shadow:0 6px 0 #c9b400,0 10px 20px rgba(0,0,0,.22); letter-spacing:.05em; margin-top:14px; }
+  .bigbtn:active { transform:translateY(4px); box-shadow:0 2px 0 #c9b400; }
+  .bigbtn:disabled { opacity:.45; }
+  .greenbtn { background:#00a651; color:#fff; box-shadow:0 6px 0 #007a3a,0 10px 20px rgba(0,0,0,.22); }
+  .greenbtn:active { box-shadow:0 2px 0 #007a3a; }
+  .rowbtns { display:flex; gap:10px; margin-top:12px; }
+  .rowbtns button { flex:1; background:#eef7f1; color:#007a3a; font-weight:900; font-size:15px; padding:12px 6px; border-radius:999px; border:2px solid #bfe3cf; }
+  .rowbtns button:disabled { opacity:.4; }
+  .ranklabel { font-weight:900; color:#007a3a; font-size:14px; margin:14px 0 8px; letter-spacing:.08em; }
+  .pool { display:flex; flex-wrap:wrap; gap:9px; min-height:52px; }
+  .poolchip { display:flex; align-items:center; gap:8px; background:#fff; border:2.5px solid #d9d9d9; border-radius:14px; padding:7px 12px 7px 7px; font-weight:800; font-size:16px; text-align:left; box-shadow:0 3px 0 rgba(0,0,0,.12); }
+  .poolchip:active { transform:translateY(2px); }
+  .poolchip .letter { width:36px; height:36px; font-size:19px; border-radius:8px; }
+  .ranked { display:flex; flex-direction:column; gap:7px; }
+  .rankitem { display:flex; align-items:center; gap:11px; background:#fffbe6; border:2.5px solid #f2d94e; border-radius:14px; padding:7px 12px 7px 9px; font-weight:800; font-size:17px; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; position:relative; }
+  .rankitem .rnum { flex:0 0 auto; width:34px; text-align:center; font-weight:900; color:#b8860b; font-size:15px; }
+  .rankitem .letter { width:36px; height:36px; font-size:19px; border-radius:8px; }
+  .rankitem.dragging { z-index:5; box-shadow:0 10px 22px rgba(0,0,0,.3); cursor:grabbing; background:#fff3b0; }
+  .rankitem .grip { margin-left:auto; color:#c9b400; font-weight:900; letter-spacing:2px; }
+  .rankempty { color:#999; font-weight:700; text-align:center; padding:16px; border:2.5px dashed #ddd; border-radius:14px; }
+  .facegrid { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+  .facecard { display:flex; align-items:center; gap:12px; border-radius:14px; padding:10px 14px; font-weight:900; min-height:58px; }
+  .facecard.back { background:repeating-linear-gradient(45deg,#00a651 0 14px,#009444 14px 28px); color:#ffe600; border:3px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,.25); }
+  .facecard.open { background:#fffbe6; border:2.5px solid #f2d94e; color:#1a1a1a; animation:pop .35s ease; }
+  .facecard .rnum { width:44px; font-size:16px; }
+  .facecard .bigletter { font-size:34px; line-height:1; }
+  .facecard .letter { width:44px; height:44px; font-size:24px; }
+  .facecard .ctext { font-size:17px; }
+  .field { margin:12px 0; }
+  .field label { display:block; font-weight:900; font-size:14px; color:#007a3a; margin-bottom:6px; }
+  .field input, .field select { width:100%; font-family:inherit; font-size:18px; font-weight:800; padding:13px 14px; border:2.5px solid #bfe3cf; border-radius:14px; background:#fff; color:#1a1a1a; }
+  .field input.code { text-transform:uppercase; letter-spacing:.2em; text-align:center; font-size:22px; }
+  .err { color:#c4000f; font-weight:800; min-height:22px; margin-top:8px; font-size:14px; }
+  .roomcode { text-align:center; font-size:38px; font-weight:900; letter-spacing:.18em; color:#007a3a; margin:4px 0; }
+  .qrbox { width:190px; height:190px; margin:10px auto; background:#fff; padding:6px; border-radius:14px; border:2.5px solid #bfe3cf; }
+  .qrbox svg { width:100%; height:100%; display:block; }
+  .plist { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .prow { display:flex; align-items:center; gap:10px; background:#f4fbf6; border:2px solid #dff2e6; border-radius:14px; padding:7px 12px; font-weight:900; font-size:17px; }
+  .prow .horse { width:44px; height:36px; flex:0 0 auto; }
+  .prow .tag { margin-left:auto; font-size:12px; background:#ffe600; border-radius:999px; padding:3px 10px; }
+  .prow .off { margin-left:auto; font-size:12px; color:#999; }
+  .prow .done { margin-left:auto; color:#00a651; font-size:14px; }
+  .prow .wait { margin-left:auto; color:#aaa; font-size:14px; }
+  .topicbox { background:#ffe600; border-radius:16px; padding:14px 16px; margin-bottom:6px; }
+  .topicbox .category { margin-bottom:6px; }
+  .topicbox .q { font-size:clamp(20px,5.6vw,27px); font-weight:900; line-height:1.4; margin:0; }
+  .roleline { text-align:center; font-weight:900; font-size:17px; margin:10px 0 2px; }
+  .roleline .parent { color:#c4000f; }
+  .presentbig { text-align:center; padding:26px 8px 10px; cursor:pointer; }
+  .presentbig .prank { font-size:clamp(30px,9vw,44px); font-weight:900; color:#007a3a; }
+  .presentbig .pletter { display:inline-flex; width:110px; height:110px; border-radius:24px; align-items:center; justify-content:center; font-size:64px; font-weight:900; margin:12px 0; box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.25); animation:pop .35s ease; }
+  .presentbig .ptext { font-size:clamp(21px,6vw,29px); font-weight:900; line-height:1.4; }
+  .presentbig .tap { color:#999; font-weight:800; margin-top:18px; font-size:14px; }
+  .revealed { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-top:16px; }
+  .revealed span { background:#fffbe6; border:2px solid #f2d94e; border-radius:999px; padding:5px 12px; font-weight:900; font-size:15px; }
+  .racewrap { background:linear-gradient(#bfe8ff 0 54px,#7ed491 54px); border-radius:16px; padding:10px 8px 14px; overflow:hidden; position:relative; }
+  .racetitle { text-align:center; font-weight:900; font-size:19px; color:#075e2c; margin:2px 0 10px; letter-spacing:.1em; }
+  .lane { position:relative; height:52px; border-bottom:2px dashed rgba(255,255,255,.75); }
+  .lane:last-child { border-bottom:none; }
+  .lane .goal { position:absolute; right:2px; top:2px; font-size:20px; }
+  .lane .runner { position:absolute; top:3px; width:58px; height:46px; transition:left 1.6s cubic-bezier(.25,.8,.35,1); }
+  .lane .runner svg { width:100%; height:100%; }
+  .lane .rname { position:absolute; top:34px; font-size:11px; font-weight:900; background:rgba(255,255,255,.85); border-radius:999px; padding:1px 7px; white-space:nowrap; transition:left 1.6s cubic-bezier(.25,.8,.35,1); }
+  .lane .gain { position:absolute; top:0; font-weight:900; color:#c4000f; font-size:15px; white-space:nowrap; transition:left 1.6s cubic-bezier(.25,.8,.35,1); text-shadow:0 1px 0 #fff; }
+  .winner { text-align:center; font-size:clamp(22px,6.4vw,30px); font-weight:900; color:#c4000f; margin:14px 0 2px; line-height:1.5; }
+  .standings { margin-top:12px; display:flex; flex-direction:column; gap:6px; }
+  .standings .prow .pts { margin-left:auto; font-size:18px; }
+  .fabrace { position:fixed; right:16px; bottom:max(18px,env(safe-area-inset-bottom)); z-index:40; background:#1a1a1a; color:#ffe600; font-weight:900; font-size:16px; padding:14px 20px; border-radius:999px; box-shadow:0 8px 20px rgba(0,0,0,.4); border:2.5px solid #ffe600; }
+  .overlay { position:fixed; inset:0; z-index:50; background:rgba(0,60,30,.72); display:flex; align-items:flex-start; justify-content:center; padding:18px 12px; overflow-y:auto; }
+  .overlay .panel { width:100%; max-width:680px; }
+  .smallnote { color:#666; font-weight:700; font-size:13px; line-height:1.6; margin-top:10px; }
+  .overlay[hidden] { display:none; }
+  .fabrace[hidden] { display:none; }
+  .standings .prow { font-size:16px; }
+  .standings .pts { white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -108,6 +190,12 @@
 </header>
 
 <main>
+  <nav class="modeswitch" aria-label="モード">
+    <button type="button" id="modeBtn-topic" class="active">お題</button>
+    <button type="button" id="modeBtn-analog">アナログ補助</button>
+    <button type="button" id="modeBtn-online">アプリ完結</button>
+  </nav>
+  <div id="mode-topic">
   <section class="card" id="card" aria-live="polite">
     <div class="status" id="status">お題を読み込んでいます…</div>
     <div id="topic" hidden>
@@ -134,6 +222,14 @@
     <button id="reload" type="button">お題を再読み込み</button>
     <button id="fullscreen" type="button">全画面表示</button>
   </div>
+  </div>
+  <section id="mode-analog" hidden>
+    <div class="panel" id="analogPanel"></div>
+  </section>
+
+  <section id="mode-online" hidden>
+    <div class="panel" id="onlinePanel"></div>
+  </section>
 </main>
 
 <script>
@@ -342,6 +438,781 @@ load(false);
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+</script>
+
+<button type="button" class="fabrace" id="srRaceFab" hidden>🏇 競馬場</button>
+<div class="overlay" id="srRaceOverlay" hidden>
+  <div class="panel">
+    <h2>競馬場</h2>
+    <div id="srRaceBody"></div>
+    <button type="button" class="bigbtn" id="srRaceClose">戻る</button>
+  </div>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   回答モード（アナログ補助 / アプリ完結）
+   既存のお題モードとは独立。$ / LETTERS / escapeHTML /
+   fetchTopics / topics / keepAwake は既存スクリプトのものを共用。
+   ============================================================ */
+const srEsc = escapeHTML;
+const srShuffle = arr => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+function srReorder(arr, from, to) {
+  const a = [...arr];
+  const [x] = a.splice(from, 1);
+  a.splice(to, 0, x);
+  return a;
+}
+/* 得点判定（上位3つ基準＋全7位一致ミラクル） */
+function srScore(pred, answer) {
+  if (!pred || !answer || pred.length !== 7 || answer.length !== 7) return { points: 0, label: "" };
+  if (pred.every((l, i) => l === answer[i])) return { points: 10, label: "ミラクル！" };
+  const p3 = pred.slice(0, 3), a3 = answer.slice(0, 3);
+  const setMatch = p3.filter(l => a3.includes(l)).length;
+  if (p3.every((l, i) => l === a3[i])) return { points: 6, label: "サンレンタン" };
+  if (setMatch === 3) return { points: 4, label: "サンレンプク" };
+  if (pred[0] === answer[0] && pred[1] === answer[1]) return { points: 3, label: "ニレンタン" };
+  if (setMatch === 2) return { points: 2, label: "プクプク" };
+  if (pred[0] === answer[0]) return { points: 1, label: "タン" };
+  return { points: 0, label: "" };
+}
+/* デフォルメ馬SVG（色指定） */
+function srHorseSVG(color) {
+  return `<svg viewBox="0 0 100 80" aria-hidden="true">
+    <path d="M14 34 Q2 44 8 62 Q14 52 20 48 Z" fill="${color}" opacity=".75"/>
+    <rect x="30" y="52" width="9" height="22" rx="4" fill="${color}"/>
+    <rect x="58" y="52" width="9" height="22" rx="4" fill="${color}"/>
+    <ellipse cx="48" cy="44" rx="30" ry="19" fill="${color}"/>
+    <ellipse cx="48" cy="50" rx="20" ry="11" fill="#ffffff" opacity=".35"/>
+    <circle cx="76" cy="26" r="19" fill="${color}"/>
+    <ellipse cx="90" cy="34" rx="11" ry="8" fill="#ffffff" opacity=".55"/>
+    <circle cx="93" cy="33" r="1.8" fill="#333"/>
+    <path d="M62 12 L66 0 L72 10 Z" fill="${color}"/>
+    <path d="M60 10 Q52 26 58 42 Q66 30 68 14 Z" fill="#333" opacity=".8"/>
+    <circle cx="78" cy="23" r="3.2" fill="#1a1a1a"/>
+    <circle cx="79.2" cy="21.8" r="1.1" fill="#fff"/>
+    <circle cx="70" cy="32" r="3.4" fill="#ff9db0" opacity=".8"/>
+  </svg>`;
+}
+const SR_HORSE_COLORS = ["#e60012","#0068b7","#f39800","#009944","#8b5cf6","#ec4899","#14b8a6","#92400e","#334155","#eab308","#06b6d4","#65a30d"];
+
+/* ---------- 順位付けUI（タップ順＋ドラッグ入れ替え） ----------
+   items: [{letter, text}] / container に描画。getOrder() で現在の順位配列。 */
+function srRankUI(container, items) {
+  let order = [];
+  const byLetter = Object.fromEntries(items.map(it => [it.letter, it]));
+  function render() {
+    const rest = items.filter(it => !order.includes(it.letter));
+    container.innerHTML = `
+      <div class="ranklabel">タップした順に1位から並びます</div>
+      <div class="pool">${rest.map(it =>
+        `<button type="button" class="poolchip" data-pick="${it.letter}">
+           <span class="letter l${it.letter}">${it.letter}</span>${it.text ? `<span>${srEsc(it.text)}</span>` : ""}
+         </button>`).join("") || '<span class="smallnote">全部並びました。ドラッグで入れ替えできます。</span>'}
+      </div>
+      <div class="ranklabel">あなたの順位（ドラッグで入れ替え）</div>
+      <div class="ranked">${order.length ? order.map((l, i) =>
+        `<div class="rankitem" data-idx="${i}">
+           <span class="rnum">${i + 1}位</span>
+           <span class="letter l${l}">${l}</span>
+           ${byLetter[l].text ? `<span>${srEsc(byLetter[l].text)}</span>` : ""}
+           <span class="grip">≡</span>
+         </div>`).join("") : '<div class="rankempty">上のカードを1位から順にタップしてね</div>'}
+      </div>`;
+    container.querySelectorAll("[data-pick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const l = btn.dataset.pick;
+        if (!order.includes(l) && order.length < 7) { order.push(l); render(); }
+      });
+    });
+    container.querySelectorAll(".rankitem").forEach(el => attachDrag(el));
+  }
+  function attachDrag(el) {
+    el.addEventListener("pointerdown", ev => {
+      const from = Number(el.dataset.idx);
+      const startY = ev.clientY;
+      const h = el.offsetHeight + 7;
+      let dy = 0, moved = false;
+      el.setPointerCapture?.(ev.pointerId);
+      el.classList.add("dragging");
+      const siblings = [...container.querySelectorAll(".rankitem")];
+      const onMove = e2 => {
+        dy = e2.clientY - startY;
+        if (Math.abs(dy) > 4) moved = true;
+        el.style.transform = `translateY(${dy}px)`;
+        const target = Math.max(0, Math.min(order.length - 1, from + Math.round(dy / h)));
+        siblings.forEach((s, i) => {
+          if (i === from) return;
+          let shift = 0;
+          if (from < target && i > from && i <= target) shift = -h;
+          if (from > target && i < from && i >= target) shift = h;
+          s.style.transform = shift ? `translateY(${shift}px)` : "";
+        });
+        el.dataset.target = target;
+      };
+      const onUp = () => {
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerup", onUp);
+        el.removeEventListener("pointercancel", onUp);
+        const target = Number(el.dataset.target ?? from);
+        if (moved && target !== from) order = srReorder(order, from, target);
+        render();
+      };
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerup", onUp);
+      el.addEventListener("pointercancel", onUp);
+    });
+  }
+  render();
+  return {
+    getOrder: () => [...order],
+    undo: () => { order.pop(); render(); },
+    reset: () => { order = []; render(); },
+    count: () => order.length
+  };
+}
+
+/* ---------- モード切替 ---------- */
+let srMode = "topic";
+function srSetMode(mode) {
+  srMode = mode;
+  for (const m of ["topic", "analog", "online"]) {
+    $("mode-" + m).hidden = m !== mode;
+    $("modeBtn-" + m).classList.toggle("active", m === mode);
+  }
+  $("srRaceFab").hidden = !(mode === "online" && srRoom);
+  if (mode === "analog" && !srAnalogStarted) srAnalogInit();
+  if (mode === "online" && !srOnlineStarted) srOnlineInit();
+  window.scrollTo(0, 0);
+}
+for (const m of ["topic", "analog", "online"]) {
+  $("modeBtn-" + m).addEventListener("click", () => { keepAwake(); srSetMode(m); });
+}
+
+/* ---------- アナログ補助 ---------- */
+let srAnalogStarted = false;
+function srAnalogInit() {
+  srAnalogStarted = true;
+  const panel = $("analogPanel");
+  let phase = "input"; // input | facedown
+  let order = [], revealed = 0, busy = false;
+  function renderInput() {
+    phase = "input"; revealed = 0;
+    panel.innerHTML = `
+      <h2>アナログ補助</h2>
+      <p class="lead">本家のカードが足りない人のための回答画面です。A〜Gを1位から順にタップして並べてください。</p>
+      <div id="analogRank"></div>
+      <div class="rowbtns">
+        <button type="button" id="analogUndo">1つ戻す</button>
+        <button type="button" id="analogClear">最初から</button>
+      </div>
+      <button type="button" class="bigbtn" id="analogLock" disabled>決まった！裏向きにする</button>`;
+    const ui = srRankUI($("analogRank"), LETTERS.map(l => ({ letter: l, text: "" })));
+    const sync = () => { $("analogLock").disabled = ui.count() !== 7; };
+    $("analogRank").addEventListener("click", () => setTimeout(sync, 0));
+    $("analogRank").addEventListener("pointerup", () => setTimeout(sync, 0));
+    $("analogUndo").addEventListener("click", () => { ui.undo(); sync(); });
+    $("analogClear").addEventListener("click", () => { ui.reset(); sync(); });
+    $("analogLock").addEventListener("click", () => {
+      if (busy || ui.count() !== 7) return;
+      busy = true; setTimeout(() => busy = false, 150);
+      order = ui.getOrder();
+      renderFaceDown();
+    });
+  }
+  function renderFaceDown() {
+    phase = "facedown";
+    const cards = [];
+    for (let rank = 7; rank >= 1; rank--) {
+      const isOpen = revealed >= 8 - rank;
+      const l = order[rank - 1];
+      cards.push(isOpen
+        ? `<div class="facecard open"><span class="rnum">${rank}位</span><span class="letter l${l}">${l}</span></div>`
+        : `<div class="facecard back"><span class="rnum">${rank}位</span><span>サンレンタン</span></div>`);
+    }
+    panel.innerHTML = `
+      <h2>発表タイム</h2>
+      <p class="lead">${revealed < 7 ? "「オープン」を押すたびに7位から1枚ずつめくれます。" : "全部オープンしました！"}</p>
+      <div class="facegrid">${cards.join("")}</div>
+      ${revealed < 7
+        ? `<button type="button" class="bigbtn" id="analogOpen">オープン（${7 - revealed}位）</button>`
+        : `<button type="button" class="bigbtn greenbtn" id="analogAgain">もう一度</button>`}`;
+    const openBtn = $("analogOpen");
+    if (openBtn) openBtn.addEventListener("click", () => {
+      if (busy) return;
+      busy = true; setTimeout(() => busy = false, 250);
+      revealed++; renderFaceDown();
+    });
+    const again = $("analogAgain");
+    if (again) again.addEventListener("click", renderInput);
+  }
+  renderInput();
+}
+</script>
+<script>
+"use strict";
+/* ---------- アプリ完結（オンライン） ---------- */
+const SR_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyASM9mwVohxk0himgbwqKJXsyuvazb4noE",
+  authDomain: "iisen-show.firebaseapp.com",
+  databaseURL: "https://iisen-show-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "iisen-show",
+  storageBucket: "iisen-show.firebasestorage.app",
+  messagingSenderId: "602357250565",
+  appId: "1:602357250565:web:6f5529ccb0cfd5871cba6c"
+};
+let srOnlineStarted = false;
+let srDb = null, srRoomRef = null, srRoom = null, srRoomCode = null;
+let srPid = localStorage.getItem("sanrentan-pid");
+if (!srPid) { srPid = "p" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("sanrentan-pid", srPid); }
+let srBusy = false;
+let srInputKey = "";       // 入力UIを描き直す判定（round+topicId）
+let srCurrentRankUI = null;
+let srPresentStep = 0, srPresentKey = "";
+let srHeartbeat = null;
+
+function srLoadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+async function srEnsureFirebase() {
+  if (srDb) return true;
+  await srLoadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+  await srLoadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
+  if (!firebase.apps.length) firebase.initializeApp(SR_FIREBASE_CONFIG);
+  srDb = firebase.database();
+  return true;
+}
+function srPlayers(room) {
+  return Object.entries(room?.players || {})
+    .map(([pid, v]) => ({ pid, ...v }))
+    .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+}
+function srJoinUrl(code) {
+  return location.origin + location.pathname + "?room=" + code + "&mode=online";
+}
+function srGenCode() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let c = "";
+  for (let i = 0; i < 4; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  return "SR" + c;
+}
+async function srDrawTopic(usedIds) {
+  let list = (typeof topics !== "undefined" && topics.length) ? topics : await fetchTopics();
+  let cands = list.filter(t => !(usedIds && usedIds[t.id]));
+  if (!cands.length) cands = list;
+  const picked = cands[Math.floor(Math.random() * cands.length)];
+  return { id: picked.id, category: picked.category, question: picked.question, choices: srShuffle(picked.choices) };
+}
+
+function srOnlineInit() {
+  srOnlineStarted = true;
+  const params = new URLSearchParams(location.search);
+  const urlRoom = (params.get("room") || "").toUpperCase();
+  const lastRoom = localStorage.getItem("sanrentan-room") || "";
+  const lastName = localStorage.getItem("sanrentan-name") || "";
+  const panel = $("onlinePanel");
+  panel.innerHTML = `
+    <h2>アプリ完結モード</h2>
+    <p class="lead">みんなのスマホで部屋に入って、そのまま遊べます。親は自分の順位を決め、他の人は親の順位を予想します。</p>
+    <div class="field"><label>あなたの名前</label>
+      <input id="srName" maxlength="10" placeholder="なまえ" value="${srEsc(lastName)}"></div>
+    <div class="field"><label>親を何巡する？</label>
+      <select id="srLaps"><option value="1">1巡</option><option value="2" selected>2巡</option><option value="3">3巡</option></select></div>
+    <button type="button" class="bigbtn" id="srCreate">部屋を作る</button>
+    <div class="ranklabel" style="text-align:center;margin-top:22px">— 部屋に入る —</div>
+    <div class="field"><label>部屋コード</label>
+      <input id="srCode" class="code" maxlength="6" placeholder="SRXXXX" value="${srEsc(urlRoom)}"></div>
+    <button type="button" class="bigbtn greenbtn" id="srJoin">部屋に入る</button>
+    ${lastRoom && lastRoom !== urlRoom ? `<button type="button" class="bigbtn" id="srRejoin" style="background:#fff;border:2.5px solid #00a651;color:#007a3a;box-shadow:0 6px 0 #bfe3cf">前の部屋（${srEsc(lastRoom)}）に戻る</button>` : ""}
+    <div class="err" id="srErr"></div>`;
+  const err = msg => { $("srErr").textContent = msg; };
+  const getName = () => {
+    const n = $("srName").value.trim();
+    if (!n) { err("名前を入れてね"); return null; }
+    localStorage.setItem("sanrentan-name", n);
+    return n;
+  };
+  $("srCreate").addEventListener("click", async () => {
+    const name = getName(); if (!name || srBusy) return;
+    srBusy = true; err("部屋を作っています…");
+    try {
+      await srEnsureFirebase();
+      let code = srGenCode();
+      for (let i = 0; i < 5; i++) {
+        const snap = await srDb.ref("rooms/" + code).once("value");
+        if (!snap.exists()) break;
+        code = srGenCode();
+      }
+      await srDb.ref("rooms/" + code).set({
+        type: "sanrentan", createdAt: Date.now(), creatorPid: srPid,
+        laps: Number($("srLaps").value), phase: "lobby", round: 0,
+        players: { [srPid]: { name, colorIdx: 0, joinedAt: Date.now(), online: true, score: 0, prevScore: 0 } }
+      });
+      srEnterRoom(code);
+    } catch (e) { err("部屋を作れませんでした。通信を確認してね"); }
+    srBusy = false;
+  });
+  const join = async code => {
+    const name = getName(); if (!name || srBusy) return;
+    code = (code || "").trim().toUpperCase();
+    if (!/^SR[0-9A-Z]{4}$/.test(code)) { err("部屋コードは SR＋4文字だよ"); return; }
+    srBusy = true; err("入室しています…");
+    try {
+      await srEnsureFirebase();
+      const ref = srDb.ref("rooms/" + code);
+      const snap = await ref.once("value");
+      const room = snap.val();
+      if (!room || room.type !== "sanrentan") { err("その部屋が見つかりません"); srBusy = false; return; }
+      const players = srPlayers(room);
+      const mine = players.find(p => p.pid === srPid);
+      if (!mine) {
+        if (room.phase !== "lobby") { err("もうゲームが始まっています"); srBusy = false; return; }
+        if (players.length >= 12) { err("満員です（12人まで）"); srBusy = false; return; }
+        await ref.child("players/" + srPid).set({
+          name, colorIdx: players.length, joinedAt: Date.now(), online: true, score: 0, prevScore: 0
+        });
+      } else {
+        await ref.child("players/" + srPid).update({ name, online: true });
+      }
+      srEnterRoom(code);
+    } catch (e) { err("入室できませんでした。通信を確認してね"); }
+    srBusy = false;
+  };
+  $("srJoin").addEventListener("click", () => join($("srCode").value));
+  const rejoin = $("srRejoin");
+  if (rejoin) rejoin.addEventListener("click", () => join(lastRoom));
+  if (urlRoom && lastName) { /* 名前があればワンタップで入れる状態にしておく */ }
+}
+
+function srEnterRoom(code) {
+  srRoomCode = code;
+  localStorage.setItem("sanrentan-room", code);
+  srRoomRef = srDb.ref("rooms/" + code);
+  srInputKey = ""; srPresentKey = "";
+  /* 在室監視 */
+  const pRef = srRoomRef.child("players/" + srPid);
+  const connRef = srDb.ref(".info/connected");
+  connRef.on("value", snap => {
+    if (snap.val() === true) {
+      pRef.onDisconnect().update({ online: false });
+      pRef.update({ online: true, lastSeen: Date.now() });
+    }
+  });
+  clearInterval(srHeartbeat);
+  srHeartbeat = setInterval(() => { pRef.update({ online: true, lastSeen: Date.now() }).catch(() => {}); }, 20000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") pRef.update({ online: true, lastSeen: Date.now() }).catch(() => {});
+  });
+  srRoomRef.on("value", snap => {
+    srRoom = snap.val();
+    if (!srRoom) return;
+    $("srRaceFab").hidden = !(srMode === "online" && srRoom.phase !== "lobby");
+    srRenderOnline();
+    if (srRaceOpen) srRenderRace($("srRaceBody"), srRoom.phase === "race" || srRoom.phase === "finished");
+  });
+}
+
+function srLeaveRoom() {
+  if (srRoomRef) { srRoomRef.off(); srRoomRef.child("players/" + srPid).update({ online: false }).catch(() => {}); }
+  clearInterval(srHeartbeat);
+  srRoom = null; srRoomRef = null; srRoomCode = null;
+  localStorage.removeItem("sanrentan-room");
+  $("srRaceFab").hidden = true;
+  srOnlineStarted = false;
+  srOnlineInit();
+}
+
+function srRenderOnline() {
+  const room = srRoom, panel = $("onlinePanel");
+  if (!room) return;
+  if (room.phase === "lobby") return srRenderLobby(panel, room);
+  if (room.phase === "input") return srRenderInput(panel, room);
+  if (room.phase === "present") return srRenderPresent(panel, room);
+  if (room.phase === "race" || room.phase === "finished") return srRenderRacePhase(panel, room);
+}
+
+async function srDrawQr(url) {
+  const box = $("srQr");
+  if (!box || box.dataset.url === url) return;
+  box.dataset.url = url;
+  try {
+    if (typeof qrcode === "undefined") await srLoadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js");
+    const qr = qrcode(0, "M");
+    qr.addData(url); qr.make();
+    box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 8, scalable: true });
+  } catch (e) { box.innerHTML = ""; }
+}
+
+function srRenderLobby(panel, room) {
+  const players = srPlayers(room);
+  const url = srJoinUrl(srRoomCode);
+  const amCreator = room.creatorPid === srPid;
+  panel.innerHTML = `
+    <h2>ロビー</h2>
+    <p class="lead" style="text-align:center">部屋コード</p>
+    <div class="roomcode">${srEsc(srRoomCode)}</div>
+    <div class="qrbox" id="srQr"></div>
+    <p class="smallnote" style="text-align:center;word-break:break-all">${srEsc(url)}</p>
+    <div class="rowbtns">
+      <button type="button" id="srLine">LINEで送る</button>
+      <button type="button" id="srCopy">URLをコピー</button>
+    </div>
+    <div class="ranklabel">参加者（${players.length}人 / 12人まで）・親${room.laps}巡</div>
+    <div class="plist">${players.map(p => `
+      <div class="prow"><span class="horse">${srHorseSVG(SR_HORSE_COLORS[p.colorIdx % 12])}</span>
+      <span>${srEsc(p.name)}</span>
+      ${p.pid === room.creatorPid ? '<span class="tag">部屋主</span>' : (p.online === false ? '<span class="off">オフライン</span>' : "")}
+      </div>`).join("")}
+    </div>
+    ${amCreator
+      ? `<button type="button" class="bigbtn" id="srStart" ${players.length < 2 ? "disabled" : ""}>ゲーム開始（${players.length}人×${room.laps}巡＝全${players.length * room.laps}回）</button>
+         ${players.length < 2 ? '<p class="smallnote" style="text-align:center">あと1人以上入ると開始できます</p>' : ""}`
+      : '<p class="smallnote" style="text-align:center">部屋主が開始するのを待っています…</p>'}
+    <div class="rowbtns"><button type="button" id="srLeave">部屋を出る</button></div>`;
+  srDrawQr(url);
+  $("srLine").addEventListener("click", () => {
+    const text = "サンレンタンで遊ぼう！ここから入ってね\n" + url;
+    window.open("https://line.me/R/msg/text/?" + encodeURIComponent(text), "_blank");
+  });
+  $("srCopy").addEventListener("click", async ev => {
+    try { await navigator.clipboard.writeText(url); ev.target.textContent = "コピーしました！"; }
+    catch (e) { prompt("このURLをコピーしてね", url); }
+    setTimeout(() => { const b = $("srCopy"); if (b) b.textContent = "URLをコピー"; }, 2000);
+  });
+  $("srLeave").addEventListener("click", srLeaveRoom);
+  const startBtn = $("srStart");
+  if (startBtn) startBtn.addEventListener("click", async () => {
+    if (srBusy) return; srBusy = true; startBtn.disabled = true;
+    try {
+      const topic = await srDrawTopic({});
+      const list = srPlayers(srRoom);
+      await srRoomRef.update({
+        phase: "input", round: 1, totalRounds: list.length * srRoom.laps,
+        parentPid: srRoom.creatorPid, topic,
+        usedTopicIds: { [topic.id]: true }, submissions: null, gains: null, presentIdx: 0
+      });
+    } catch (e) { startBtn.disabled = false; }
+    srBusy = false;
+  });
+}
+
+function srTopicBox(room) {
+  return `<div class="topicbox"><span class="category">${srEsc(room.topic.category)}</span>
+    <p class="q">${srEsc(room.topic.question)}</p></div>`;
+}
+
+function srRenderInput(panel, room) {
+  const players = srPlayers(room);
+  const parent = players.find(p => p.pid === room.parentPid);
+  const amParent = room.parentPid === srPid;
+  const subs = room.submissions || {};
+  const mySub = subs[srPid] && subs[srPid].round === room.round;
+  const doneCount = players.filter(p => subs[p.pid] && subs[p.pid].round === room.round).length;
+  const key = room.round + ":" + room.topic.id;
+  if (mySub) {
+    srInputKey = "";
+    panel.innerHTML = `
+      <h2>第${room.round}回 / 全${room.totalRounds}回</h2>
+      ${srTopicBox(room)}
+      <p class="roleline">決定しました！みんなの入力を待っています（${doneCount}/${players.length}人）</p>
+      <div class="plist">${players.map(p => `
+        <div class="prow"><span class="horse">${srHorseSVG(SR_HORSE_COLORS[p.colorIdx % 12])}</span>
+        <span>${srEsc(p.name)}${p.pid === room.parentPid ? "（親）" : ""}</span>
+        ${subs[p.pid] && subs[p.pid].round === room.round ? '<span class="done">決定済み</span>' : '<span class="wait">考え中…</span>'}
+        </div>`).join("")}
+      </div>`;
+    srMaybeAdvanceToPresent(room);
+    return;
+  }
+  if (srInputKey === key && $("srRank")) {
+    /* 入力中は描き直さない（他人の決定で自分の並びが消えないように） */
+    const dc = $("srDoneCount");
+    if (dc) dc.textContent = `決定済み ${doneCount}/${players.length}人`;
+    srMaybeAdvanceToPresent(room);
+    return;
+  }
+  srInputKey = key;
+  panel.innerHTML = `
+    <h2>第${room.round}回 / 全${room.totalRounds}回</h2>
+    ${srTopicBox(room)}
+    <p class="roleline">${amParent
+      ? '<span class="parent">あなたが親です。</span>自分の順位を決めてね'
+      : `親は <span class="parent">${srEsc(parent ? parent.name : "")}さん</span>。親の順位を予想してね`}</p>
+    <p class="smallnote" id="srDoneCount" style="text-align:center">決定済み ${doneCount}/${players.length}人</p>
+    <div id="srRank"></div>
+    <div class="rowbtns">
+      <button type="button" id="srUndo">1つ戻す</button>
+      <button type="button" id="srClear">最初から</button>
+    </div>
+    <button type="button" class="bigbtn" id="srSubmit" disabled>決定！</button>
+    ${amParent && doneCount === 0 ? '<div class="rowbtns"><button type="button" id="srChangeTopic">お題を変える</button></div>' : ""}`;
+  srCurrentRankUI = srRankUI($("srRank"), LETTERS.map((l, i) => ({ letter: l, text: room.topic.choices[i] })));
+  const sync = () => { $("srSubmit").disabled = srCurrentRankUI.count() !== 7; };
+  $("srRank").addEventListener("click", () => setTimeout(sync, 0));
+  $("srRank").addEventListener("pointerup", () => setTimeout(sync, 0));
+  $("srUndo").addEventListener("click", () => { srCurrentRankUI.undo(); sync(); });
+  $("srClear").addEventListener("click", () => { srCurrentRankUI.reset(); sync(); });
+  $("srSubmit").addEventListener("click", async () => {
+    if (srBusy || srCurrentRankUI.count() !== 7) return;
+    srBusy = true; $("srSubmit").disabled = true;
+    try {
+      await srRoomRef.child("submissions/" + srPid).set({
+        round: room.round, order: srCurrentRankUI.getOrder(), at: Date.now()
+      });
+    } catch (e) { $("srSubmit").disabled = false; }
+    srBusy = false;
+  });
+  const ch = $("srChangeTopic");
+  if (ch) ch.addEventListener("click", async () => {
+    if (srBusy) return; srBusy = true; ch.disabled = true;
+    try {
+      const topic = await srDrawTopic(room.usedTopicIds || {});
+      const used = { ...(room.usedTopicIds || {}), [topic.id]: true };
+      await srRoomRef.update({ topic, usedTopicIds: used, submissions: null });
+      srInputKey = "";
+    } catch (e) { ch.disabled = false; }
+    srBusy = false;
+  });
+}
+
+function srPresentOrder(room) {
+  const players = srPlayers(room);
+  const subs = room.submissions || {};
+  const others = players.filter(p => p.pid !== room.parentPid)
+    .sort((a, b) => ((subs[a.pid]?.at || 0) - (subs[b.pid]?.at || 0)));
+  const parent = players.find(p => p.pid === room.parentPid);
+  return [...others, ...(parent ? [parent] : [])];
+}
+function srMaybeAdvanceToPresent(room) {
+  const players = srPlayers(room);
+  const subs = room.submissions || {};
+  if (!players.every(p => subs[p.pid] && subs[p.pid].round === room.round)) return;
+  srRoomRef.transaction(r => {
+    if (!r || r.phase !== "input" || r.round !== room.round) return r;
+    r.phase = "present"; r.presentIdx = 0;
+    return r;
+  }).catch(() => {});
+}
+
+function srRenderPresent(panel, room) {
+  const order = srPresentOrder(room);
+  const idx = room.presentIdx || 0;
+  const presenter = order[idx];
+  if (!presenter) return;
+  const key = room.round + ":" + idx;
+  if (srPresentKey !== key) { srPresentKey = key; srPresentStep = 0; }
+  const isMe = presenter.pid === srPid;
+  const isParent = presenter.pid === room.parentPid;
+  const sub = (room.submissions || {})[presenter.pid];
+  const ranking = sub ? sub.order : [];
+  if (!isMe) {
+    panel.innerHTML = `
+      <h2>発表タイム（${idx + 1}/${order.length}人目）</h2>
+      ${srTopicBox(room)}
+      <div class="plist" style="margin-top:16px">
+        <div class="prow"><span class="horse">${srHorseSVG(SR_HORSE_COLORS[presenter.colorIdx % 12])}</span>
+        <span>${srEsc(presenter.name)}さんが発表中${isParent ? "（親の答え）" : ""}</span></div>
+      </div>
+      <p class="smallnote" style="text-align:center">発表する人のスマホ画面を見てね</p>
+      <div class="ranklabel">発表の順番</div>
+      <div class="plist">${order.map((p, i) => `
+        <div class="prow" style="${i === idx ? "border-color:#f2d94e;background:#fffbe6" : i < idx ? "opacity:.45" : ""}">
+          <span class="horse">${srHorseSVG(SR_HORSE_COLORS[p.colorIdx % 12])}</span>
+          <span>${srEsc(p.name)}${p.pid === room.parentPid ? "（親）" : ""}</span>
+          ${i < idx ? '<span class="done">発表済み</span>' : i === idx ? '<span class="done">発表中</span>' : ""}
+        </div>`).join("")}
+      </div>
+      <div class="rowbtns"><button type="button" id="srTakeover">代わりに進める</button></div>`;
+    $("srTakeover").addEventListener("click", () => {
+      if (confirm(presenter.name + "さんの発表を代わりに進めますか？")) srAdvancePresenter(room, idx);
+    });
+    return;
+  }
+  /* 自分の発表画面：7位から1位へタップでめくる */
+  const step = srPresentStep; // 0=未表示, 1..7=7位..1位表示済み
+  const revealedRanks = [];
+  for (let s = 1; s <= step; s++) revealedRanks.push(8 - s);
+  const curRank = step >= 1 ? 8 - step : null;
+  const curLetter = curRank ? ranking[curRank - 1] : null;
+  const curText = curLetter ? room.topic.choices[LETTERS.indexOf(curLetter)] : "";
+  panel.innerHTML = `
+    <h2>${isParent ? "親の答え発表！" : "あなたの予想発表"}</h2>
+    ${srTopicBox(room)}
+    <div class="presentbig" id="srPresentTap">
+      ${step === 0
+        ? `<div class="prank">7位から発表します</div><div class="tap">画面をタップしてね</div>`
+        : `<div class="prank">${curRank}位 …</div>
+           <div><span class="pletter l${curLetter}">${curLetter}</span></div>
+           <div class="ptext">${srEsc(curText)}</div>
+           ${step < 7 ? '<div class="tap">タップで次へ</div>' : ""}`}
+      ${revealedRanks.length > 1 ? `<div class="revealed">${revealedRanks.slice(0, -1).map(r =>
+        `<span>${r}位 ${ranking[r - 1]}</span>`).join("")}</div>` : ""}
+    </div>
+    ${step >= 7 ? `<button type="button" class="bigbtn" id="srNextPresenter">${idx >= order.length - 1 ? "結果を見る" : "次の人へ"}</button>` : ""}`;
+  $("srPresentTap").addEventListener("click", () => {
+    if (srPresentStep < 7) { srPresentStep++; srRenderPresent(panel, srRoom); }
+  });
+  const nb = $("srNextPresenter");
+  if (nb) nb.addEventListener("click", () => { nb.disabled = true; srAdvancePresenter(room, idx); });
+}
+
+function srAdvancePresenter(room, expectedIdx) {
+  if (srBusy) return; srBusy = true;
+  srRoomRef.transaction(r => {
+    if (!r || r.phase !== "present" || (r.presentIdx || 0) !== expectedIdx) return r;
+    const players = srPlayers(r);
+    if (expectedIdx < players.length - 1) { r.presentIdx = expectedIdx + 1; return r; }
+    /* 最後（親）の発表終了 → 得点計算 */
+    const subs = r.submissions || {};
+    const answer = subs[r.parentPid]?.order || [];
+    r.gains = {};
+    for (const p of players) {
+      const pred = subs[p.pid]?.order || [];
+      const s = p.pid === r.parentPid ? { points: 0, label: "親" } : srScore(pred, answer);
+      r.gains[p.pid] = s;
+      r.players[p.pid].prevScore = r.players[p.pid].score || 0;
+      r.players[p.pid].score = (r.players[p.pid].score || 0) + s.points;
+    }
+    r.phase = r.round >= r.totalRounds ? "finished" : "race";
+    return r;
+  }).catch(() => {}).finally(() => { srBusy = false; });
+}
+
+function srRenderRace(container, animate) {
+  const room = srRoom;
+  const players = srPlayers(room).sort((a, b) => (b.score || 0) - (a.score || 0));
+  const track = Math.max(20, (room.laps || 2) * 12);
+  const gains = room.gains || {};
+  container.innerHTML = `
+    <div class="racewrap">
+      <div class="racetitle">サンレンタン競馬場（第${room.round}回終了時点）</div>
+      ${players.map(p => {
+        const from = animate ? (p.prevScore || 0) : (p.score || 0);
+        const to = p.score || 0;
+        const leftFrom = Math.min(86, from / track * 86);
+        const leftTo = Math.min(86, to / track * 86);
+        const g = gains[p.pid];
+        return `<div class="lane">
+          <span class="goal">🏁</span>
+          <span class="runner" data-from="${leftFrom}" data-to="${leftTo}" style="left:${leftFrom}%">${srHorseSVG(SR_HORSE_COLORS[p.colorIdx % 12])}</span>
+          <span class="rname" data-from="${leftFrom}" data-to="${leftTo}" style="left:${leftFrom}%">${srEsc(p.name)}</span>
+          ${animate && g && g.points ? `<span class="gain" data-from="${leftFrom}" data-to="${leftTo}" style="left:${leftFrom}%">+${g.points} ${srEsc(g.label)}</span>` : ""}
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="standings">${players.map((p, i) => `
+      <div class="prow"><span class="horse">${srHorseSVG(SR_HORSE_COLORS[p.colorIdx % 12])}</span>
+      <span>${i + 1}位 ${srEsc(p.name)}</span>
+      ${animate && gains[p.pid]?.label ? `<span style="color:#c4000f;font-size:14px">${srEsc(gains[p.pid].label)} +${gains[p.pid].points}</span>` : ""}
+      <span class="pts">${p.score || 0}点</span></div>`).join("")}
+    </div>`;
+  if (animate) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      container.querySelectorAll("[data-to]").forEach(el => { el.style.left = el.dataset.to + "%"; });
+    }));
+  }
+}
+
+function srRenderRacePhase(panel, room) {
+  const players = srPlayers(room);
+  const finished = room.phase === "finished";
+  const sorted = [...players].sort((a, b) => (b.score || 0) - (a.score || 0));
+  const top = sorted[0]?.score || 0;
+  const winners = sorted.filter(p => (p.score || 0) === top).map(p => p.name).join("さん・");
+  const list = players;
+  const parentIdx = list.findIndex(p => p.pid === room.parentPid);
+  const nextParent = list[(parentIdx + 1) % list.length];
+  const canAdvance = srPid === room.creatorPid || (nextParent && srPid === nextParent.pid);
+  panel.innerHTML = `
+    <h2>${finished ? "最終結果" : "レース結果"}</h2>
+    <div id="srRaceMain"></div>
+    ${finished ? `<div class="winner">🏆 ${srEsc(winners)}さんの優勝！</div>` : ""}
+    ${finished
+      ? (room.creatorPid === srPid
+          ? '<button type="button" class="bigbtn" id="srAgain">もう一度遊ぶ</button>'
+          : '<p class="smallnote" style="text-align:center">部屋主が「もう一度」を押すと再開します</p>')
+      : (canAdvance
+          ? `<button type="button" class="bigbtn" id="srNextRound">次のお題へ（親：${srEsc(nextParent ? nextParent.name : "")}さん）</button>`
+          : `<p class="smallnote" style="text-align:center">次の親は${srEsc(nextParent ? nextParent.name : "")}さんです</p>`)}
+    <div class="rowbtns"><button type="button" id="srLeave2">部屋を出る</button></div>`;
+  srRenderRace($("srRaceMain"), true);
+  $("srLeave2").addEventListener("click", srLeaveRoom);
+  const nr = $("srNextRound");
+  if (nr) nr.addEventListener("click", async () => {
+    if (srBusy) return; srBusy = true; nr.disabled = true;
+    try {
+      const topic = await srDrawTopic(room.usedTopicIds || {});
+      await srRoomRef.transaction(r => {
+        if (!r || r.phase !== "race" || r.round !== room.round) return r;
+        const ps = srPlayers(r);
+        const pi = ps.findIndex(p => p.pid === r.parentPid);
+        r.parentPid = ps[(pi + 1) % ps.length].pid;
+        r.round = r.round + 1;
+        r.topic = topic;
+        r.usedTopicIds = { ...(r.usedTopicIds || {}), [topic.id]: true };
+        r.submissions = null; r.gains = null; r.presentIdx = 0;
+        r.phase = "input";
+        return r;
+      });
+      srInputKey = ""; srPresentKey = "";
+    } catch (e) { nr.disabled = false; }
+    srBusy = false;
+  });
+  const again = $("srAgain");
+  if (again) again.addEventListener("click", async () => {
+    if (srBusy) return; srBusy = true; again.disabled = true;
+    try {
+      const topic = await srDrawTopic({});
+      await srRoomRef.transaction(r => {
+        if (!r || r.phase !== "finished") return r;
+        for (const pid of Object.keys(r.players)) { r.players[pid].score = 0; r.players[pid].prevScore = 0; }
+        r.round = 1; r.parentPid = r.creatorPid;
+        r.totalRounds = Object.keys(r.players).length * r.laps;
+        r.topic = topic; r.usedTopicIds = { [topic.id]: true };
+        r.submissions = null; r.gains = null; r.presentIdx = 0;
+        r.phase = "input";
+        return r;
+      });
+      srInputKey = ""; srPresentKey = "";
+    } catch (e) { again.disabled = false; }
+    srBusy = false;
+  });
+}
+
+/* 競馬場ボタン（いつでも見られる） */
+let srRaceOpen = false;
+$("srRaceFab").addEventListener("click", () => {
+  if (!srRoom) return;
+  srRaceOpen = true;
+  $("srRaceOverlay").hidden = false;
+  srRenderRace($("srRaceBody"), false);
+});
+$("srRaceClose").addEventListener("click", () => {
+  srRaceOpen = false;
+  $("srRaceOverlay").hidden = true;
+});
+
+/* URLパラメータで来たらオンラインを最初に開く */
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (params.get("mode") === "online" || params.get("room")) srSetMode("online");
+})();
+
+/* テスト用フック */
+window.__srTest = { srScore, srReorder, srHorseSVG, srSetMode, srRenderRace,
+  setRoomForTest: r => { srRoom = r; },
+  getRoom: () => srRoom, getPid: () => srPid, getCode: () => srRoomCode };
 </script>
 </body>
 </html>
