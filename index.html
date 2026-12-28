@@ -1049,7 +1049,33 @@ function srRenderPresent(panel, room) {
     });
     return;
   }
-  /* 自分の発表画面：7位から1位へタップでめくる */
+  /* 子の発表画面：タップで1〜7位を一斉オープン（右側に選択肢の内容） */
+  if (!isParent) {
+    const opened = srPresentStep >= 1;
+    panel.innerHTML = `
+      <h2>あなたの予想発表</h2>
+      ${srTopicBox(room)}
+      ${opened ? `
+        <div class="ranked">${ranking.map((l, i) => `
+          <div class="rankitem">
+            <span class="rnum">${i + 1}位</span>
+            <span class="letter l${l}">${l}</span>
+            <span>${srEsc(room.topic.choices[LETTERS.indexOf(l)])}</span>
+          </div>`).join("")}
+        </div>
+        <button type="button" class="bigbtn" id="srNextPresenter">次の人へ</button>`
+      : `
+        <div class="presentbig" id="srPresentTap">
+          <div class="prank">予想を一斉オープン！</div>
+          <div class="tap">画面をタップしてね</div>
+        </div>`}`;
+    const tap = $("srPresentTap");
+    if (tap) tap.addEventListener("click", () => { srPresentStep = 1; srRenderPresent(panel, srRoom); });
+    const nb = $("srNextPresenter");
+    if (nb) nb.addEventListener("click", () => { nb.disabled = true; srAdvancePresenter(room, idx); });
+    return;
+  }
+  /* 親の発表画面：7位から1位へタップでめくる */
   const step = srPresentStep; // 0=未表示, 1..7=7位..1位表示済み
   const revealedRanks = [];
   for (let s = 1; s <= step; s++) revealedRanks.push(8 - s);
