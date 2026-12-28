@@ -826,10 +826,30 @@ function srLeaveRoom() {
 function srRenderOnline() {
   const room = srRoom, panel = $("onlinePanel");
   if (!room) return;
-  if (room.phase === "lobby") return srRenderLobby(panel, room);
-  if (room.phase === "input") return srRenderInput(panel, room);
-  if (room.phase === "present") return srRenderPresent(panel, room);
-  if (room.phase === "race" || room.phase === "finished") return srRenderRacePhase(panel, room);
+  if (room.phase === "ended") {
+    panel.innerHTML = `
+      <h2>ゲーム終了</h2>
+      <p class="lead" style="text-align:center">部屋主がゲームを終了しました。</p>
+      <button type="button" class="bigbtn" id="srToTop">トップに戻る</button>`;
+    $("srToTop").addEventListener("click", srLeaveRoom);
+    return;
+  }
+  if (room.phase === "lobby") srRenderLobby(panel, room);
+  else if (room.phase === "input") srRenderInput(panel, room);
+  else if (room.phase === "present") srRenderPresent(panel, room);
+  else if (room.phase === "race" || room.phase === "finished") srRenderRacePhase(panel, room);
+  else return;
+  if (room.creatorPid === srPid) {
+    const wrap = document.createElement("div");
+    wrap.className = "rowbtns";
+    wrap.innerHTML = '<button type="button" id="srCreatorReset" style="color:#c4000f">リセット（進行を終了）</button>';
+    panel.appendChild(wrap);
+    $("srCreatorReset").addEventListener("click", async () => {
+      if (!confirm("進行を終了してトップ画面に戻りますか？")) return;
+      try { await srRoomRef.update({ phase: "ended" }); } catch (e) {}
+      srLeaveRoom();
+    });
+  }
 }
 
 async function srDrawQr(url) {
