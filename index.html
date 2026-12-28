@@ -119,6 +119,8 @@
   .poolchip:active { transform:translateY(2px); }
   .poolchip .letter { width:36px; height:36px; font-size:19px; border-radius:8px; }
   .ranked { display:flex; flex-direction:column; gap:7px; }
+  .ranked.gutter { padding-right:42px; }
+  .rowbtns button.sel { background:#f2d94e; border-color:#d9b800; color:#5a4a00; }
   .rankitem { display:flex; align-items:center; gap:11px; background:#fffbe6; border:2.5px solid #f2d94e; border-radius:14px; padding:7px 12px 7px 9px; font-weight:800; font-size:17px; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; position:relative; }
   .rankitem .rnum { flex:0 0 auto; width:34px; text-align:center; font-weight:900; color:#b8860b; font-size:15px; }
   .rankitem .letter { width:36px; height:36px; font-size:19px; border-radius:8px; }
@@ -508,7 +510,7 @@ function srRankUI(container, items) {
          </button>`).join("") || '<span class="smallnote">全部並びました。ドラッグで入れ替えできます。</span>'}
       </div>
       <div class="ranklabel">あなたの順位（ドラッグで入れ替え）</div>
-      <div class="ranked">${order.length ? order.map((l, i) =>
+      <div class="ranked gutter">${order.length ? order.map((l, i) =>
         `<div class="rankitem" data-idx="${i}">
            <span class="rnum">${i + 1}位</span>
            <span class="letter l${l}">${l}</span>
@@ -593,17 +595,28 @@ function srAnalogInit() {
   const panel = $("analogPanel");
   let phase = "input"; // input | facedown
   let order = [], revealed = 0, busy = false;
+  let revealStyle = localStorage.getItem("sanrentan-analog-reveal") === "all" ? "all" : "seq";
   function renderInput() {
     phase = "input"; revealed = 0;
     panel.innerHTML = `
       <h2>アナログ補助</h2>
       <p class="lead">本家のカードが足りない人のための回答画面です。A〜Gを1位から順にタップして並べてください。</p>
+      <div class="ranklabel">発表のしかた</div>
+      <div class="rowbtns">
+        <button type="button" id="analogStyleSeq" class="${revealStyle === "seq" ? "sel" : ""}">出題者式（順に）</button>
+        <button type="button" id="analogStyleAll" class="${revealStyle === "all" ? "sel" : ""}">予想者式（一斉）</button>
+      </div>
       <div id="analogRank"></div>
       <div class="rowbtns">
         <button type="button" id="analogUndo">1つ戻す</button>
         <button type="button" id="analogClear">最初から</button>
       </div>
       <button type="button" class="bigbtn" id="analogLock" disabled>決まった！裏向きにする</button>`;
+    const setStyle = st => { revealStyle = st; localStorage.setItem("sanrentan-analog-reveal", st);
+      $("analogStyleSeq").classList.toggle("sel", st === "seq");
+      $("analogStyleAll").classList.toggle("sel", st === "all"); };
+    $("analogStyleSeq").addEventListener("click", () => setStyle("seq"));
+    $("analogStyleAll").addEventListener("click", () => setStyle("all"));
     const ui = srRankUI($("analogRank"), LETTERS.map(l => ({ letter: l, text: "" })));
     const sync = () => { $("analogLock").disabled = ui.count() !== 7; };
     $("analogRank").addEventListener("click", () => setTimeout(sync, 0));
@@ -619,6 +632,28 @@ function srAnalogInit() {
   }
   function renderFaceDown() {
     phase = "facedown";
+    if (revealStyle === "all") {
+      const opened = revealed >= 7;
+      panel.innerHTML = `
+        <h2>発表タイム</h2>
+        <p class="lead">${opened ? "全部オープンしました！" : "「一斉オープン」で1位から7位まで全部開きます。"}</p>
+        ${opened ? `<div class="ranked">${order.map((l, i) => `
+          <div class="rankitem"><span class="rnum">${i + 1}位</span><span class="letter l${l}">${l}</span></div>`).join("")}
+        </div>
+        <button type="button" class="bigbtn greenbtn" id="analogAgain">もう一度</button>`
+        : `<div class="facegrid">${order.map((l, i) =>
+            `<div class="facecard back"><span class="rnum">${i + 1}位</span><span>サンレンタン</span></div>`).join("")}</div>
+        <button type="button" class="bigbtn" id="analogOpenAll">一斉オープン</button>`}`;
+      const ob = $("analogOpenAll");
+      if (ob) ob.addEventListener("click", () => {
+        if (busy) return;
+        busy = true; setTimeout(() => busy = false, 250);
+        revealed = 7; renderFaceDown();
+      });
+      const ag = $("analogAgain");
+      if (ag) ag.addEventListener("click", renderInput);
+      return;
+    }
     const cards = [];
     for (let rank = 7; rank >= 1; rank--) {
       const isOpen = revealed >= 8 - rank;
