@@ -717,9 +717,9 @@ function srOnlineInit() {
     <p class="lead">みんなのスマホで部屋に入って、そのまま遊べます。親は自分の順位を決め、他の人は親の順位を予想します。</p>
     <div class="field"><label>あなたの名前</label>
       <input id="srName" maxlength="10" placeholder="なまえ" value="${srEsc(lastName)}"></div>
-    <div class="field"><label>親を何巡する？</label>
+    ${urlRoom ? "" : `<div class="field"><label>親を何巡する？</label>
       <select id="srLaps"><option value="1">1巡</option><option value="2" selected>2巡</option><option value="3">3巡</option></select></div>
-    <button type="button" class="bigbtn" id="srCreate">部屋を作る</button>
+    <button type="button" class="bigbtn" id="srCreate">部屋を作る</button>`}
     <div class="ranklabel" style="text-align:center;margin-top:22px">— 部屋に入る —</div>
     <div class="field"><label>部屋コード</label>
       <input id="srCode" class="code" maxlength="6" placeholder="SRXXXX" value="${srEsc(urlRoom)}"></div>
@@ -733,7 +733,7 @@ function srOnlineInit() {
     localStorage.setItem("sanrentan-name", n);
     return n;
   };
-  $("srCreate").addEventListener("click", async () => {
+  if ($("srCreate")) $("srCreate").addEventListener("click", async () => {
     const name = getName(); if (!name || srBusy) return;
     srBusy = true; err("部屋を作っています…");
     try {
@@ -809,7 +809,7 @@ function srEnterRoom(code) {
     if (!srRoom) return;
     $("srRaceFab").hidden = !(srMode === "online" && srRoom.phase !== "lobby");
     srRenderOnline();
-    if (srRaceOpen) srRenderRace($("srRaceBody"), srRoom.phase === "race" || srRoom.phase === "finished");
+    if (srRaceOpen) srRenderRace($("srRaceBody"), false);
   });
 }
 
@@ -1081,6 +1081,11 @@ function srAdvancePresenter(room, expectedIdx) {
 
 function srRenderRace(container, animate) {
   const room = srRoom;
+  if (animate) {
+    const key = "sanrentan-animated-" + (srRoomCode || "local") + "-" + room.round;
+    if (localStorage.getItem(key)) animate = false;
+    else localStorage.setItem(key, "1");
+  }
   const players = srPlayers(room).sort((a, b) => (b.score || 0) - (a.score || 0));
   const track = Math.max(20, (room.laps || 2) * 12);
   const gains = room.gains || {};
@@ -1093,8 +1098,8 @@ function srRenderRace(container, animate) {
         const leftFrom = Math.min(86, from / track * 86);
         const leftTo = Math.min(86, to / track * 86);
         const g = gains[p.pid];
-        const others = players.filter(o => o.pid !== p.pid).map(o => o.score || 0);
-        const isolated = others.length && Math.min(...others.map(o => Math.abs(o - to))) >= 4;
+        const idx = players.indexOf(p);
+        const isolated = players.length > 1 && idx === players.length - 1 && ((players[idx - 1].score || 0) - to) >= 4;
         p.__isolated = isolated;
         return `<div class="lane">
           <span class="goal">🏁</span>
