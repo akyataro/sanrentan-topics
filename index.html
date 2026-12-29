@@ -130,7 +130,9 @@
   .facegrid { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
   .facecard { display:flex; align-items:center; gap:12px; border-radius:14px; padding:10px 14px; font-weight:900; min-height:58px; }
   .facecard.back { background:repeating-linear-gradient(45deg,#00a651 0 14px,#009444 14px 28px); color:#ffe600; border:3px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,.25); }
-  .facecard.open { background:#fffbe6; border:2.5px solid #f2d94e; color:#1a1a1a; animation:pop .35s ease; }
+  .facecard.open { background:#fffbe6; border:2.5px solid #f2d94e; color:#1a1a1a; }
+  @keyframes cardflip { 0% { transform:perspective(600px) rotateX(90deg); } 100% { transform:perspective(600px) rotateX(0deg); } }
+  .flipin { animation:cardflip .55s cubic-bezier(.2,.7,.3,1.2) both; transform-origin:center; backface-visibility:hidden; }
   .facecard .rnum { width:44px; font-size:16px; }
   .facecard .bigletter { font-size:34px; line-height:1; }
   .facecard .letter { width:44px; height:44px; font-size:24px; }
@@ -638,7 +640,7 @@ function srAnalogInit() {
         <h2>発表タイム</h2>
         <p class="lead">${opened ? "全部オープンしました！" : "「一斉オープン」で1位から7位まで全部開きます。"}</p>
         ${opened ? `<div class="ranked">${order.map((l, i) => `
-          <div class="rankitem"><span class="rnum">${i + 1}位</span><span class="letter l${l}">${l}</span></div>`).join("")}
+          <div class="rankitem flipin" style="animation-delay:${i * 80}ms"><span class="rnum">${i + 1}位</span><span class="letter l${l}">${l}</span></div>`).join("")}
         </div>
         <button type="button" class="bigbtn greenbtn" id="analogAgain">もう一度</button>`
         : `<div class="facegrid">${order.map((l, i) =>
@@ -659,7 +661,7 @@ function srAnalogInit() {
       const isOpen = revealed >= 8 - rank;
       const l = order[rank - 1];
       cards.push(isOpen
-        ? `<div class="facecard open"><span class="rnum">${rank}位</span><span class="letter l${l}">${l}</span></div>`
+        ? `<div class="facecard open${rank === 8 - revealed ? " flipin" : ""}"><span class="rnum">${rank}位</span><span class="letter l${l}">${l}</span></div>`
         : `<div class="facecard back"><span class="rnum">${rank}位</span><span>サンレンタン</span></div>`);
     }
     panel.innerHTML = `
@@ -1092,7 +1094,7 @@ function srRenderPresent(panel, room) {
       ${srTopicBox(room)}
       ${opened ? `
         <div class="ranked">${ranking.map((l, i) => `
-          <div class="rankitem">
+          <div class="rankitem flipin" style="animation-delay:${i * 80}ms">
             <span class="rnum">${i + 1}位</span>
             <span class="letter l${l}">${l}</span>
             <span>${srEsc(room.topic.choices[LETTERS.indexOf(l)])}</span>
@@ -1120,7 +1122,7 @@ function srRenderPresent(panel, room) {
   panel.innerHTML = `
     <h2>${isParent ? "親の答え発表！" : "あなたの予想発表"}</h2>
     ${srTopicBox(room)}
-    <div class="presentbig" id="srPresentTap">
+    <div class="presentbig${step >= 1 ? " flipin" : ""}" id="srPresentTap">
       ${step === 0
         ? `<div class="prank">7位から発表します</div><div class="tap">画面をタップしてね</div>`
         : `<div class="prank">${curRank}位 …</div>
