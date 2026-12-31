@@ -475,10 +475,9 @@ function srReorder(arr, from, to) {
   a.splice(to, 0, x);
   return a;
 }
-/* 得点判定（上位3つ基準＋全7位一致ミラクル） */
+/* 得点判定（1〜3位基準） */
 function srScore(pred, answer) {
-  if (!pred || !answer || pred.length !== 7 || answer.length !== 7) return { points: 0, label: "" };
-  if (pred.every((l, i) => l === answer[i])) return { points: 10, label: "ミラクル！" };
+  if (!pred || !answer || pred.length !== 3 || answer.length !== 3) return { points: 0, label: "" };
   const p3 = pred.slice(0, 3), a3 = answer.slice(0, 3);
   const setMatch = p3.filter(l => a3.includes(l)).length;
   if (p3.every((l, i) => l === a3[i])) return { points: 6, label: "サンレンタン" };
@@ -1000,14 +999,14 @@ function srRenderInput(panel, room) {
     </div>
     <button type="button" class="bigbtn" id="srSubmit" disabled>決定！</button>
     ${amParent && doneCount === 0 ? '<div class="rowbtns"><button type="button" id="srChangeTopic">お題を変える</button></div>' : ""}`;
-  srCurrentRankUI = srRankUI($("srRank"), LETTERS.map((l, i) => ({ letter: l, text: room.topic.choices[i] })));
-  const sync = () => { $("srSubmit").disabled = srCurrentRankUI.count() !== 7; };
+  srCurrentRankUI = srRankUI($("srRank"), LETTERS.map((l, i) => ({ letter: l, text: room.topic.choices[i] })), 3);
+  const sync = () => { $("srSubmit").disabled = srCurrentRankUI.count() !== 3; };
   $("srRank").addEventListener("click", () => setTimeout(sync, 0));
   $("srRank").addEventListener("pointerup", () => setTimeout(sync, 0));
   $("srUndo").addEventListener("click", () => { srCurrentRankUI.undo(); sync(); });
   $("srClear").addEventListener("click", () => { srCurrentRankUI.reset(); sync(); });
   $("srSubmit").addEventListener("click", async () => {
-    if (srBusy || srCurrentRankUI.count() !== 7) return;
+    if (srBusy || srCurrentRankUI.count() !== 3) return;
     srBusy = true; $("srSubmit").disabled = true;
     try {
       await srRoomRef.child("submissions/" + srPid).set({
@@ -1082,7 +1081,7 @@ function srRenderPresent(panel, room) {
     });
     return;
   }
-  /* 子の発表画面：タップで1〜7位を一斉オープン（右側に選択肢の内容） */
+  /* 子の発表画面：タップで1〜3位を一斉オープン（右側に選択肢の内容） */
   if (!isParent) {
     const opened = srPresentStep >= 1;
     panel.innerHTML = `
@@ -1108,11 +1107,11 @@ function srRenderPresent(panel, room) {
     if (nb) nb.addEventListener("click", () => { nb.disabled = true; srAdvancePresenter(room, idx); });
     return;
   }
-  /* 親の発表画面：7位から1位へタップでめくる */
-  const step = srPresentStep; // 0=未表示, 1..7=7位..1位表示済み
+  /* 親の発表画面：3位から1位へタップでめくる */
+  const step = srPresentStep; // 0=未表示, 1..3=3位..1位表示済み
   const revealedRanks = [];
-  for (let s = 1; s <= step; s++) revealedRanks.push(8 - s);
-  const curRank = step >= 1 ? 8 - step : null;
+  for (let s = 1; s <= step; s++) revealedRanks.push(4 - s);
+  const curRank = step >= 1 ? 4 - step : null;
   const curLetter = curRank ? ranking[curRank - 1] : null;
   const curText = curLetter ? room.topic.choices[LETTERS.indexOf(curLetter)] : "";
   panel.innerHTML = `
@@ -1120,17 +1119,17 @@ function srRenderPresent(panel, room) {
     ${srTopicBox(room)}
     <div class="presentbig${step >= 1 ? " flipin" : ""}" id="srPresentTap">
       ${step === 0
-        ? `<div class="prank">7位から発表します</div><div class="tap">画面をタップしてね</div>`
+        ? `<div class="prank">3位から発表します</div><div class="tap">画面をタップしてね</div>`
         : `<div class="prank">${curRank}位 …</div>
            <div><span class="pletter l${curLetter}">${curLetter}</span></div>
            <div class="ptext">${srEsc(curText)}</div>
-           ${step < 7 ? '<div class="tap">タップで次へ</div>' : ""}`}
+           ${step < 3 ? '<div class="tap">タップで次へ</div>' : ""}`}
       ${revealedRanks.length > 1 ? `<div class="revealed">${revealedRanks.slice(0, -1).map(r =>
         `<span>${r}位 ${ranking[r - 1]}</span>`).join("")}</div>` : ""}
     </div>
-    ${step >= 7 ? `<button type="button" class="bigbtn" id="srNextPresenter">${idx >= order.length - 1 ? "結果を見る" : "次の人へ"}</button>` : ""}`;
+    ${step >= 3 ? `<button type="button" class="bigbtn" id="srNextPresenter">${idx >= order.length - 1 ? "結果を見る" : "次の人へ"}</button>` : ""}`;
   $("srPresentTap").addEventListener("click", () => {
-    if (srPresentStep < 7) { srPresentStep++; srRenderPresent(panel, srRoom); }
+    if (srPresentStep < 3) { srPresentStep++; srRenderPresent(panel, srRoom); }
   });
   const nb = $("srNextPresenter");
   if (nb) nb.addEventListener("click", () => { nb.disabled = true; srAdvancePresenter(room, idx); });
@@ -1153,7 +1152,8 @@ function srAdvancePresenter(room, expectedIdx) {
       r.players[p.pid].prevScore = r.players[p.pid].score || 0;
       r.players[p.pid].score = (r.players[p.pid].score || 0) + s.points;
     }
-    r.phase = r.round >= r.totalRounds ? "finished" : "race";
+    const reached = players.some(p => (r.players[p.pid].score || 0) >= 36);
+    r.phase = (reached || r.round >= r.totalRounds) ? "finished" : "race";
     return r;
   }).catch(() => {}).finally(() => { srBusy = false; });
 }
@@ -1166,11 +1166,11 @@ function srRenderRace(container, animate) {
     else localStorage.setItem(key, "1");
   }
   const players = srPlayers(room).sort((a, b) => (b.score || 0) - (a.score || 0));
-  const track = Math.max(20, (room.laps || 2) * 12);
+  const track = 36;
   const gains = room.gains || {};
   container.innerHTML = `
     <div class="racewrap">
-      <div class="racetitle">サンレンタン競馬場（第${room.round}回終了時点）</div>
+      <div class="racetitle">サンレンタン競馬場（ゴール36点・第${room.round}回終了時点）</div>
       ${players.map(p => {
         const from = animate ? (p.prevScore || 0) : (p.score || 0);
         const to = p.score || 0;
