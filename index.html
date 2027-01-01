@@ -183,6 +183,10 @@
   .smallnote { color:#666; font-weight:700; font-size:13px; line-height:1.6; margin-top:10px; }
   .overlay[hidden] { display:none; }
   .fabrace[hidden] { display:none; }
+  .srResumePick { display:flex; align-items:center; gap:10px; width:100%; background:#f4fbf6; border:2px solid #dff2e6; border-radius:14px; padding:12px; font-weight:900; font-size:17px; text-align:left; color:#1a1a1a; }
+  .srResumePick small { opacity:.6; font-size:13px; }
+  .srResumePick .off { margin-left:auto; font-size:12px; color:#999; }
+  #srResumeOverlay { z-index:60; }
   .standings .prow { font-size:16px; }
   .standings .pts { white-space:nowrap; }
 </style>
@@ -453,6 +457,9 @@ if ("serviceWorker" in navigator) {
     <button type="button" class="bigbtn" id="srRaceClose">戻る</button>
   </div>
 </div>
+<div class="overlay" id="srResumeOverlay" hidden>
+  <div class="panel" id="srResumeBody"></div>
+</div>
 <script>
 "use strict";
 /* ============================================================
@@ -693,6 +700,20 @@ const SR_FIREBASE_CONFIG = {
 let srOnlineStarted = false;
 let srDb = null, srRoomRef = null, srRoom = null, srRoomCode = null;
 let srPid = localStorage.getItem("sanrentan-pid");
+/* 復帰用リンク（?room=コード&mode=online&as=参加者ID）で開いた場合は、その参加者として戻る */
+const srResumeAs = new URLSearchParams(location.search).get("as") || "";
+if (srResumeAs) {
+  srPid = srResumeAs;
+  try {
+    localStorage.setItem("sanrentan-pid", srPid);
+    const rc = (new URLSearchParams(location.search).get("room") || "").toUpperCase();
+    if (rc) localStorage.setItem("sanrentan-room", rc);
+    /* 専用リンクをそのまま共有・再送されないよう、アドレス欄からは参加者IDを消す（復帰情報は保存済み） */
+    const u = new URL(location.href);
+    u.searchParams.delete("as");
+    window.history.replaceState(null, "", u.pathname + u.search); /* history はお題履歴の変数名と衝突するため window 経由 */
+  } catch {}
+}
 if (!srPid) { srPid = "p" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("sanrentan-pid", srPid); }
 let srBusy = false;
 let srInputKey = "";       // 入力UIを描き直す判定（round+topicId）
@@ -747,6 +768,7 @@ function srOnlineInit() {
   panel.innerHTML = `
     <h2>アプリ完結モード</h2>
     <p class="lead">みんなのスマホで部屋に入って、そのまま遊べます。親は自分の順位を決め、他の人は親の順位を予想します。</p>
+    ${srResumeAs ? `<p class="smallnote" style="margin:0 0 12px">復帰用リンクで開いています。名前を入れて「部屋に入る」を押すと、元の参加者として戻れます（得点や提出済みの順位はそのままです）。</p>` : ""}
     <div class="field"><label>あなたの名前</label>
       <input id="srName" maxlength="10" placeholder="なまえ" value="${srEsc(lastName)}"></div>
     ${urlRoom ? "" : `<div class="field"><label>親を何巡する？</label>
@@ -799,7 +821,7 @@ function srOnlineInit() {
       const players = srPlayers(room);
       const mine = players.find(p => p.pid === srPid);
       if (!mine) {
-        if (room.phase !== "lobby") { err("もうゲームが始まっています"); srBusy = false; return; }
+        if (room.phase !== "lobby") { err("もうゲームが始まっています。参加していた人は、部屋の人にあなたの名前の「復帰用QR」を見せてもらってね"); srBusy = false; return; }
         if (players.length >= 12) { err("満員です（12人まで）"); srBusy = false; return; }
         await ref.child("players/" + srPid).set({
           name, colorIdx: players.length, joinedAt: Date.now(), online: true, score: 0, prevScore: 0
@@ -871,12 +893,19 @@ function srRenderOnline() {
   else if (room.phase === "present") srRenderPresent(panel, room);
   else if (room.phase === "race" || room.phase === "finished") srRenderRacePhase(panel, room);
   else return;
-  if (room.creatorPid === srPid) {
+  /* 入力中は画面を描き直さないため、ボタンが既にあれば追加しない（重複防止） */
+  if (!panel.querySelector("#srResumeOpen")) {
     const wrap = document.createElement("div");
     wrap.className = "rowbtns";
-    wrap.innerHTML = '<button type="button" id="srCreatorReset" style="color:#c4000f">リセット（進行を終了）</button>';
+    wrap.style.flexWrap = "wrap";
+    wrap.innerHTML = '<button type="button" id="srResumeOpen" style="flex:1 1 100%">離脱した人の復帰用QR・リンク</button>'
+      + (room.creatorPid === srPid
+        ? '<button type="button" id="srCreatorReset" style="color:#c4000f;flex:1 1 100%">リセット（進行を終了）</button>'
+        : "");
     panel.appendChild(wrap);
-    $("srCreatorReset").addEventListener("click", async () => {
+    $("srResumeOpen").addEventListener("click", srShowResume);
+    const resetBtn = $("srCreatorReset");
+    if (resetBtn) resetBtn.addEventListener("click", async () => {
       if (!confirm("進行を終了してトップ画面に戻りますか？")) return;
       try { await srRoomRef.update({ phase: "ended" }); } catch (e) {}
       srLeaveRoom();
@@ -884,8 +913,8 @@ function srRenderOnline() {
   }
 }
 
-async function srDrawQr(url) {
-  const box = $("srQr");
+async function srDrawQr(url, boxId) {
+  const box = $(boxId || "srQr");
   if (!box || box.dataset.url === url) return;
   box.dataset.url = url;
   try {
@@ -894,6 +923,63 @@ async function srDrawQr(url) {
     qr.addData(url); qr.make();
     box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 8, scalable: true });
   } catch (e) { box.innerHTML = ""; }
+}
+
+/* 離脱した人の復帰：名前を選ぶと、その人専用のQR・リンクを表示する。
+   読み取ったスマホは元の参加者として戻るので、得点・提出済みの順位はそのまま残る。 */
+function srResumeUrl(pid) {
+  return srJoinUrl(srRoomCode) + "&as=" + encodeURIComponent(pid);
+}
+function srCloseResume() { $("srResumeOverlay").hidden = true; }
+function srShowResume() {
+  if (!srRoom) return;
+  const players = srPlayers(srRoom);
+  $("srResumeBody").innerHTML = `
+    <h2>離脱した人の復帰</h2>
+    <p class="lead">戻りたい人の名前を選んでください。その人専用のQRコードとリンクを表示します。読み取ると、得点や提出済みの順位はそのままで、元の参加者として戻れます。</p>
+    <div class="plist">${players.map((p, i) => `
+      <button type="button" class="srResumePick" data-i="${i}">
+        <span>${srEsc(p.name)}</span>${p.pid === srPid ? "<small>（自分）</small>" : ""}
+        ${p.online === false ? '<span class="off">オフライン</span>' : ""}
+      </button>`).join("")}
+    </div>
+    <div class="rowbtns"><button type="button" id="srResumeClose">閉じる</button></div>`;
+  $("srResumeOverlay").hidden = false;
+  document.querySelectorAll(".srResumePick").forEach(b =>
+    b.addEventListener("click", () => srShowResumeQr(Number(b.dataset.i))));
+  $("srResumeClose").addEventListener("click", srCloseResume);
+}
+function srShowResumeQr(i) {
+  const p = srPlayers(srRoom)[i];
+  if (!p) return;
+  const url = srResumeUrl(p.pid);
+  $("srResumeBody").innerHTML = `
+    <h2>${srEsc(p.name)}さんの復帰用QR</h2>
+    <p class="lead">離脱したスマホで読み取ってください。元の参加者として戻れます。</p>
+    <div class="qrbox" id="srResumeQr"></div>
+    <p class="smallnote" style="text-align:center;word-break:break-all">${srEsc(url)}</p>
+    <div class="rowbtns">
+      <button type="button" id="srResumeLine">LINEで送る</button>
+      <button type="button" id="srResumeCopy">URLをコピー</button>
+    </div>
+    <div class="rowbtns">
+      <button type="button" id="srResumeBack">名前を選び直す</button>
+      <button type="button" id="srResumeClose">閉じる</button>
+    </div>
+    <p class="smallnote">このリンクは${srEsc(p.name)}さん専用です。他の人が開くと${srEsc(p.name)}さんとして入ってしまうので、本人以外には送らないでください。</p>`;
+  $("srResumeOverlay").hidden = false;
+  srDrawQr(url, "srResumeQr");
+  $("srResumeLine").addEventListener("click", () => {
+    const text = "サンレンタンに戻ってね。" + p.name + "さん専用の復帰リンクだよ\n" + url;
+    window.open("https://line.me/R/msg/text/?" + encodeURIComponent(text), "_blank");
+  });
+  $("srResumeCopy").addEventListener("click", async ev => {
+    try { await navigator.clipboard.writeText(url); ev.target.textContent = "コピーしました！"; }
+    catch (e) { prompt("このURLをコピーしてね", url); }
+    setTimeout(() => { const b = $("srResumeCopy"); if (b) b.textContent = "URLをコピー"; }, 2000);
+  });
+  $("srResumeBack").addEventListener("click", srShowResume);
+  $("srResumeClose").addEventListener("click", srCloseResume);
 }
 
 function srRenderLobby(panel, room) {
@@ -910,6 +996,7 @@ function srRenderLobby(panel, room) {
       <button type="button" id="srLine">LINEで送る</button>
       <button type="button" id="srCopy">URLをコピー</button>
     </div>
+    <p class="smallnote" style="text-align:center">プレイ中にブラウザを閉じてしまった人がいたら、下の「離脱した人の復帰用QR・リンク」からその人の名前を選んでね</p>
     <div class="ranklabel">参加者（${players.length}人 / 12人まで）・親${room.laps}巡</div>
     <div class="plist">${players.map(p => `
       <div class="prow"><span class="horse">${srHorseSVG(SR_HORSE_COLORS[p.colorIdx % 12])}</span>
